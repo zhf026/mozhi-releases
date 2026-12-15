@@ -21,8 +21,11 @@
 
 ## 数据位置
 
-笔记、知识库、向量索引在 `%APPDATA%\mozhi`，卸载时不会删除。
-模型权重（BGE-M3、GGUF、MinerU 模型）不随包分发，在应用设置页下载。
+业务数据（笔记、知识库、向量库、模型）默认在 `%APPDATA%\mozhi`，可在应用设置里迁到其它盘；实际位置由 `%APPDATA%\mozhi-bootstrap\mozhi-data-directory.json` 记录，没改过才退回默认值。
+
+卸载与升级都不会动这些数据。备份时只拷数据目录即可，不必备份 `%APPDATA%\mozhi`——那里还混着 Electron 的 `Cache`、`GPUCache`，不随数据目录迁移。
+
+模型权重（BGE-M3、GGUF、MinerU 模型）不随包分发，在应用设置页下载，落在数据目录的 `models` 下。
 
 ## 系统要求
 
