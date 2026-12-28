@@ -8,7 +8,7 @@
 
 [![最新版本](https://img.shields.io/github/v/release/zhf026/mozhi-releases?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2563eb)](https://github.com/zhf026/mozhi-releases/releases/latest)
 ![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%2F11%20x64-4b5563)
-![安装包](https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E5%8C%85-182.3%20MB-4b5563)
+![安装包](https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E5%8C%85-184.5%20MB-4b5563)
 
 [![下载最新版](https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-Windows%20x64-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/zhf026/mozhi-releases/releases/latest)
 
@@ -21,11 +21,12 @@
 | 能力 | 说明 |
 | --- | --- |
 | **阅读与批注，写回 PDF** | 基于 PDFium 的原生渲染与文字层。高亮、涂写、批注直接写回 PDF 原生批注，原文件就是唯一数据源；缩放、旋转不改变批注锚点。 |
+| **PDF 打开密码** | 可为 PDF 设置、修改或移除打开密码（AES-128），也能直接输入密码打开加密文档。应用不保存密码，每次打开需手动输入。 |
 | **笔记与原文双向互链** | 所见即所得 Markdown（Milkdown），支持公式、表格、代码高亮与图片。笔记中的摘录可一键跳回 PDF 对应页码，PDF 批注也能反向关联笔记。 |
 | **可溯源的知识库** | 本地 BGE-M3 向量 + 关键词混合检索（RRF 融合）。AI 回答带引用编号，点开即定位到 PDF 页码或笔记段落。 |
 | **AI 助手，本地在线都行** | 内置 llama.cpp（CPU / Vulkan 加速），本地 GGUF 模型离线对话；也支持 DeepSeek、Qwen 等 OpenAI 兼容在线模型，上下文超限时自动压缩更早历史。 |
 | **扫描件也能读** | 基于 MinerU 的逐页 OCR 回填文本层，支持 150 / 200 / 300 dpi，可取消后续跑。识别后的选词、高亮、检索与 AI 引用与普通文档一致。 |
-| **数据完全在本地** | 文档、笔记、索引、聊天记录都存本机，数据目录可迁移，支持 ZIP 备份（可选加密）。卸载与升级都不会删除数据。 |
+| **数据完全在本地** | 文档、笔记、索引、聊天记录都存本机，数据目录可整体迁移，支持自动备份与加密备份恢复。卸载与升级都不会删除数据。 |
 
 ## 界面预览
 
@@ -45,10 +46,10 @@ PDF 页面上的高亮与右侧批注面板同步；可以新建文档笔记，�
 
 | 项目 | 说明 |
 | --- | --- |
-| 最新版本 | **1.0.0**（2026-12-17） |
-| 安装包 | `mozhi-1.0.0-setup.exe` · 182.3 MB |
+| 最新版本 | **1.0.0**（2026-12-28） |
+| 安装包 | `mozhi-1.0.0-setup.exe` · 184.5 MB |
 | 系统要求 | Windows 10 / 11 x64 |
-| 安装后占用 | 约 669 MB（含 llama.cpp 与 MinerU 运行时） |
+| 安装后占用 | 约 684 MB（含 llama.cpp 与 MinerU 运行时） |
 
 ### ➡ [前往 GitHub Releases 下载最新版](https://github.com/zhf026/mozhi-releases/releases/latest)
 
@@ -67,9 +68,9 @@ PDF 页面上的高亮与右侧批注面板同步；可以新建文档笔记，�
 ## 数据与隐私
 
 - **本地优先**：PDF、笔记、知识库切片、向量索引、AI 对话记录全部保存在本机数据目录。除你主动配置的在线模型请求外，应用不会上传任何文档内容。
-- **数据目录**：默认在 `%APPDATA%\mozhi`，可在「设置 → 数据与备份」迁移到其它盘；实际位置记录在 `%APPDATA%\mozhi-bootstrap\mozhi-data-directory.json`，没改过时沿用默认值。
-- **密钥安全**：在线模型 API Key、本地模型配置保存在 Windows 系统凭据库，不写入数据库，也不进入备份。
-- **备份与恢复**：设置里提供备份导出（可选加密）与恢复。手动备份时只拷数据目录即可——`%APPDATA%\mozhi` 里还混有 Electron 的 `Cache`、`GPUCache`，它们不随数据目录迁移。
+- **数据目录**：默认在「文档\mozhi」（`%USERPROFILE%\Documents\mozhi`），可在「设置 → 数据与备份」整体迁移到其它盘；实际位置记录在 `%APPDATA%\mozhi-bootstrap\mozhi-data-directory.json`，没改过时沿用默认值。Electron 的缓存与配置单独放在 `%APPDATA%\mozhi`，不随数据目录迁移。
+- **密钥安全**：在线模型 API Key、本地模型配置保存在 Windows 系统凭据库，不写入数据库，也不进入备份；PDF 打开密码不会被应用保存。
+- **备份与恢复**：设置里提供手动备份、加密备份、自动备份与恢复。迁移数据目录时会完整复制当前数据目录，旧目录和原始文件会保留。
 - **卸载与升级**：都不会删除业务数据。
 
 ## 常见问题
@@ -107,7 +108,7 @@ PDF 页面上的高亮与右侧批注面板同步；可以新建文档笔记，�
 <details>
 <summary><b>第三方开源许可在哪里看？</b></summary>
 
-应用内「设置 → 关于与更新 → 关于 → 开源许可」可以查看完整的第三方开源组件声明。
+应用内「设置 → 关于与更新 → 开源许可」可以查看完整的第三方开源组件声明。
 </details>
 
 ## 仓库说明
